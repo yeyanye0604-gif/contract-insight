@@ -275,6 +275,7 @@ contract-insight/
 - 数据库：MySQL 8.4.9（项目内便携版，监听 `127.0.0.1:3306`，数据库 `contract_guardian`）
 - 大模型：本机已接入 DeepSeek API（`deepseek-chat`）；无 API Key 时可切回离线演示引擎 `mock`
 - 真实模型验证：2026-12-17 已用 DeepSeek 完成一次端到端审查；课程截图和固定演示数据仍使用 `mock` 样例，证据在交付包的 `测试证据/真实模型联调记录.md`
+- 当前本机数据：固定课程样例为 2 份合同 / 2 次审查 / 2 份报告；MySQL 运行库另有本地验证产生的 1 份重复技术开发合同和 2 次额外审查，因此页面现在显示 3 份合同 / 4 次审查 / 4 份报告
 - 演示账户：`demo / Demo@123456`
 - 登录自启：已注册当前用户的 Windows 计划任务 `ContractInsightLocal`
 

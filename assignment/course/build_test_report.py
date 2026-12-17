@@ -260,6 +260,10 @@ body(
     doc,
     "结果：Chrome 与 Edge 均完成 6/6 项任务，13 项兼容性检查全部通过，两个浏览器的 JavaScript 错误均为 0。详细 JSON 结果和浏览器版本见测试证据/浏览器兼容性/；测试脚本为 assignment/compatibility_check.mjs 和 assignment/run_browser_compat.mjs。Firefox、Safari、真实手机文件选择与下载尚未覆盖。",
 )
+body(
+    doc,
+    "数据口径说明：交付物引用的固定课程演示数据集为 2 份合同 / 2 次审查 / 2 份报告。当前本机 MySQL 中另有本地验证产生的 1 份重复技术开发合同（合同 ID 7）和 2 次额外审查（审查 ID 7、8），因此运行页面显示 3 份合同 / 4 次审查 / 4 份报告；本节浏览器走查读取的是本机现有已完成记录，其中包含额外验证记录，但功能验收的风险数仍按固定课程样例说明。",
+)
 
 h1(doc, "06", "缺陷、差距与改进", page_break_before=True)
 h2(doc, "6.1 测试期间发现并修复的问题")
