@@ -1,0 +1,66 @@
+@startuml
+scale 2
+skinparam backgroundColor #F8F5EE
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 11
+skinparam defaultFontColor #1F2E27
+skinparam ArrowColor #527462
+skinparam sequence {
+  ParticipantBackgroundColor #FBF8F1
+  ParticipantBorderColor #B8AD96
+  LifeLineBorderColor #B8AD96
+  ActorBackgroundColor #E7EFE9
+  GroupBackgroundColor #F2F8F4
+  GroupBorderColor #A5B9AD
+}
+
+actor "用户" as User
+participant "浏览器\nVue 3" as Web
+participant "FastAPI\n接口层" as API
+participant "审查流水线" as Pipeline
+participant "解析服务\nPDF / DOCX" as Parser
+participant "规则引擎" as Rules
+participant "大模型引擎" as LLM
+participant "结果整合器" as Merger
+participant "报告生成器" as Report
+participant "术语解释服务" as Glossary
+database "MySQL 8.4" as DB
+participant "文件存储" as FS
+
+User -> Web : 选择合同文件、填写名称、选择合同类型
+Web -> API : POST /api/contracts
+API -> Parser : 解析正文、表格与条款
+Parser --> API : 文本、条款、元数据
+API -> DB : 保存合同与排队中的审查
+API --> Web : 返回 review_id（审查异步执行）
+API ->> Pipeline : 后台任务 run_review_job(review_id)
+
+Pipeline -> Rules : 规则引擎初筛
+Rules --> Pipeline : 规则风险项
+Pipeline -> LLM : 模型语义复核
+LLM --> Pipeline : 模型风险项
+Pipeline -> Merger : 按条款/证据归并并处理等级冲突
+Merger --> Pipeline : 唯一风险结论
+Pipeline -> Glossary : 识别术语并生成通俗解释
+Glossary --> Pipeline : 术语解释列表
+Pipeline -> Report : 生成 Word 审查报告
+Report -> FS : 写入 DOCX
+FS --> Report : 文件路径
+Report --> Pipeline : 报告产物
+Pipeline -> DB : 保存风险项、报告、元数据
+Pipeline --> Web : 更新进度
+
+loop 每 1.5 秒轮询
+  Web -> API : GET /api/reviews/{id}
+  API -> DB : 查询审查、风险与报告
+  DB --> API : 结果
+  API --> Web : 状态、进度与审查详情
+end
+
+User -> Web : 查看风险、术语解释与冲突说明
+User -> Web : 下载 Word 报告
+Web -> API : GET /api/reviews/{id}/report/download
+API -> FS : 读取报告文件
+API --> Web : DOCX 文件流
+@enduml

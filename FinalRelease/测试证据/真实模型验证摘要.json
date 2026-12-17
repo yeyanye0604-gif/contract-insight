@@ -1,0 +1,38 @@
+{
+  "验证时间": "2026-12-17",
+  "运行环境": "本机 FastAPI + MySQL 8.4.9",
+  "LLM_PROVIDER": "openai",
+  "LLM_BASE_URL": "https://api.deepseek.com/v1",
+  "LLM_MODEL": "deepseek-chat",
+  "合同": "DeepSeek 真实模型验证（临时）",
+  "审查编号": 9,
+  "状态": "completed",
+  "engine_mode": "规则引擎 + deepseek-chat",
+  "risk_count": 10,
+  "high_count": 6,
+  "medium_count": 4,
+  "low_count": 0,
+  "llm_engine": {
+    "calls": 1,
+    "model": "deepseek-chat",
+    "errors": [],
+    "is_demo": false,
+    "summary": "本合同权利义务严重失衡：甲方享有任意解除权、验收标准主观、付款条件模糊，乙方承担无上限赔偿及畸高违约金，知识产权全部无偿归属甲方且甲方可自由后续开发，争议管辖亦偏向甲方。建议乙方重点就解除权、验收付款、责任上限、知识产权及违约金进行对等修改。",
+    "provider": "openai",
+    "available": true,
+    "duration_ms": 6172,
+    "display_name": "deepseek-chat",
+    "skipped_chars": 0,
+    "rejected_findings": 0
+  },
+  "merge": {
+    "max_risks": 40,
+    "final_count": 10,
+    "conflict_count": 2,
+    "dual_confirmed": 6,
+    "raw_llm_findings": 8,
+    "raw_rule_findings": 8
+  },
+  "report_file": "真实模型审查报告（临时验证）.docx",
+  "说明": "用示例技术开发合同执行真实 DeepSeek 调用的一次端到端验证；验证完成后删除临时合同记录。"
+}

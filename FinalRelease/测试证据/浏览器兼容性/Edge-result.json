@@ -1,0 +1,133 @@
+{
+  "browser": "edge",
+  "browserVersion": "Edg/159.0.4402.55",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "testedAt": "2026-12-17T07:22:15.783Z",
+  "app": "http://127.0.0.1:8000",
+  "reviewId": 8,
+  "checks": [
+    {
+      "name": "登录页渲染",
+      "passed": true,
+      "detail": "title=登录 · 合同慧眼; usernameInput=true"
+    },
+    {
+      "name": "演示账号入口可见",
+      "passed": true,
+      "detail": "使用演示账号 demo / Demo@123456"
+    },
+    {
+      "name": "工作台渲染",
+      "passed": true,
+      "detail": "h1=下午好，演示用户。"
+    },
+    {
+      "name": "新建审查入口存在",
+      "passed": true,
+      "detail": "newReview=true"
+    },
+    {
+      "name": "新建审查页渲染",
+      "passed": true,
+      "detail": "{\"path\":\"/reviews/new\",\"hasFileInput\":true,\"hasUploadTitle\":true,\"hasTypePicker\":true,\"hasStartText\":true,\"from\":\"/dashboard\"}"
+    },
+    {
+      "name": "审查详情渲染",
+      "passed": true,
+      "detail": "{\"path\":\"/reviews/8\",\"tabs\":[\"风险清单 8\",\"术语解释 11\",\"合同条款 19\",\"审查方法\"],\"riskCount\":8,\"downloadButtons\":2,\"downloadDisabled\":false}"
+    },
+    {
+      "name": "风险卡片展开",
+      "passed": true,
+      "detail": "{\"opened\":true,\"hasEvidence\":true,\"hasSuggestion\":true,\"hasExplanation\":true,\"snippet\":\"原文依据 R002 “第十二条 合同解除 甲方有权随时无条件解除本合同，无需提前通知乙方，且无需承担任何违约责任。” 规则引擎与大模型判断不一致 规则引擎 高风险 → 大模型 中风险 → 最终 高风险 规则引擎判定为高风险，大模型判定为中风险；规则引擎结论优先，保留高风险，建议人工复核模型意见。 风险说明 一方可能无需合理理由或无需提前通知即可解除合同，造成履约投入和预期利益缺乏保障。 大模型复核：虽然约定了解除权，但未充分约定解除后的费用结算、资料返还、已履行部分处理等事项\"}"
+    },
+    {
+      "name": "术语解释页签",
+      "passed": true,
+      "detail": "{\"active\":\"术语解释 11\",\"cards\":11,\"hasEmpty\":false}"
+    },
+    {
+      "name": "审查方法页签",
+      "passed": true,
+      "detail": "METHODOLOGY 这份结果是如何得出的 规则引擎负责可解释的初筛，大模型负责语义层面的复核与补充，最终由整合层消除重复并统一风险等级。 01 规则引擎初筛 RULE ENGINE 通过领域关键词、正则表达式与缺失条款检测，对合同进行稳定的第一轮风险扫描。 规则版本 1.1.0 加载规则 25 条 初筛命中 8 项 扫描条款 19 个 02 大模型研判 LLM ENGINE 将合同原文与规则初筛结果一起送入模型，复核真实风险、过滤误报，并发现规则未覆盖的语义风险。 模型 offline-demo 调用次数 0 次 模型命中 1 项 耗时 0 毫秒 03 跨引擎结果整合 FUSION 根据条款位置、原文证据相似度与风险主题进行归并。双引擎共同确认的风险会被标记，并在报告中优先呈现。 规则原始命中 8 模型原始命中 1 双引擎确认 1 最终风险项 8 CONFLICT RESOLUTION 双引擎分歧处理 1 项 同一事实的规则初筛与大模型判断不一致时，系统只给出一个最终等级：规则引擎结论优先；若模型提示更高风险，则按从严原则采用较高等级，并在此透明说明，避免报告出现相互矛盾的说法。 "
+    },
+    {
+      "name": "下载 Word 报告入口",
+      "passed": true,
+      "detail": "{\"exists\":true,\"disabled\":false,\"text\":\"下载 Word 报告\"}"
+    },
+    {
+      "name": "移动视口工作台无横向溢出",
+      "passed": true,
+      "detail": "{\"innerWidth\":390,\"scrollWidth\":390,\"bodyWidth\":390,\"hasNewReview\":false,\"hasUpload\":false}"
+    },
+    {
+      "name": "移动端抽屉导航",
+      "passed": true,
+      "detail": "{\"menuOpened\":true,\"opened\":true,\"items\":[\"工作台\",\"新建审查\",\"审查记录\",\"合同文件\"]}"
+    },
+    {
+      "name": "移动视口审查详情无横向溢出",
+      "passed": true,
+      "detail": "{\"innerWidth\":390,\"scrollWidth\":390,\"bodyWidth\":390,\"riskCount\":8,\"hasTabs\":true}"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "T1 登录并进入工作台",
+      "passed": true,
+      "detail": "点击“使用演示账号”后进入 /dashboard"
+    },
+    {
+      "name": "T2 从工作台找到新建审查并进入上传页",
+      "passed": true,
+      "detail": "从 /dashboard 点击“新建审查”进入 /reviews/new; 文件选择=true; 合同类型=true"
+    },
+    {
+      "name": "T3 从工作台最近审查进入详情页",
+      "passed": true,
+      "detail": "已点击最近审查链接进入"
+    },
+    {
+      "name": "T4 打开风险卡片查看原文依据和修改建议",
+      "passed": true,
+      "detail": "原文依据=true; 修改建议=true; 风险说明=true"
+    },
+    {
+      "name": "T5 找到并切换“术语解释”和“审查方法”",
+      "passed": true,
+      "detail": "术语卡片 11 张；方法页标题=审查方法"
+    },
+    {
+      "name": "T6 找到下载 Word 报告入口",
+      "passed": true,
+      "detail": "{\"exists\":true,\"disabled\":false,\"text\":\"下载 Word 报告\"}"
+    }
+  ],
+  "mobile": {
+    "dashboard": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "hasNewReview": false,
+      "hasUpload": false
+    },
+    "drawer": {
+      "opened": true,
+      "items": [
+        "工作台",
+        "新建审查",
+        "审查记录",
+        "合同文件"
+      ]
+    },
+    "review": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "riskCount": 8,
+      "hasTabs": true
+    }
+  },
+  "browserErrors": []
+}

@@ -1,0 +1,74 @@
+@startuml
+!pragma layout smetana
+scale 2
+skinparam backgroundColor #F8F5EE
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1F2E27
+skinparam ArrowColor #527462
+skinparam component {
+  BackgroundColor #FBF8F1
+  BorderColor #B8AD96
+  FontColor #1F2E27
+}
+skinparam package {
+  BackgroundColor #F2F8F4
+  BorderColor #C7BCA8
+  FontColor #234B3F
+}
+skinparam database {
+  BackgroundColor #E7EFE9
+  BorderColor #6F9585
+}
+skinparam cloud {
+  BackgroundColor #F7F2E8
+  BorderColor #D2BF9D
+}
+
+package "表现层" {
+  [Vue 3 + Element Plus\nSPA] as Web
+  [Pinia + Vue Router\nAxios] as FrontTools
+}
+
+package "接入层" {
+  [FastAPI REST API\nJWT 鉴权] as API
+  [Pydantic 校验\n异常处理] as Validation
+}
+
+package "应用层" {
+  [异步审查流水线] as Pipeline
+  [合同类型识别] as TypeDetector
+  [结果整合与冲突处理] as Merger
+  [术语解释服务] as Glossary
+  [Word 报告生成] as ReportBuilder
+}
+
+package "领域服务层" {
+  [PyMuPDF / python-docx\n解析] as Parser
+  [规则引擎] as Rules
+  [LLM 适配引擎] as LLM
+}
+
+package "基础设施与外部服务" {
+  database "MySQL 8.4" as MySQL
+  folder "本地文件存储\nuploads / reports" as Files
+  cloud "OpenAI 兼容模型 API\n(可选，mock 为离线演示)" as LLMAPI
+}
+
+Web --> API : /api
+Web --> FrontTools
+API --> Validation
+API --> Pipeline
+API --> MySQL
+Pipeline --> Parser
+Pipeline --> Rules
+Pipeline --> LLM
+Pipeline --> Merger
+Pipeline --> TypeDetector
+Pipeline --> Glossary
+Pipeline --> ReportBuilder
+ReportBuilder --> Files
+LLM --> LLMAPI : HTTPS
+API --> Files : 上传原件
+@enduml

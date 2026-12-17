@@ -1,0 +1,94 @@
+@startuml
+!pragma layout smetana
+scale 2
+skinparam backgroundColor #F8F5EE
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1F2E27
+skinparam ArrowColor #527462
+skinparam class {
+  BackgroundColor #FBF8F1
+  BorderColor #B8AD96
+  HeaderBackgroundColor #234B3F
+  FontColor #1F2E27
+}
+skinparam package {
+  BackgroundColor #F2F8F4
+  BorderColor #C7BCA8
+  FontColor #234B3F
+}
+hide empty members
+hide circle
+
+package "接口层" {
+  class ContractAPI {
+    + upload_contract()
+    + create_review()
+    + delete_contract()
+  }
+  class ReviewAPI {
+    + get_review()
+    + get_status()
+    + download_report()
+  }
+}
+
+package "应用服务层" {
+  class ReviewPipeline {
+    + run_review_job(review_id)
+    - _progress()
+  }
+  class ContractTypeDetector {
+    + detect_contract_type()
+    + resolve_contract_type()
+  }
+  class GlossaryService {
+    + build_glossary(clauses)
+  }
+  class Analyzer {
+    + merge_results(rule_analysis, llm_result)
+  }
+  class ReportBuilder {
+    + generate_review_report(...)
+  }
+}
+
+package "领域服务层" {
+  class Parser {
+    + parse_contract_file()
+  }
+  class ClauseParser {
+    + segment_clauses()
+  }
+  class RuleEngine {
+    + analyze(text, clauses, contract_type)
+  }
+  class LLMEngine {
+    + analyze(title, clauses, findings, text, type)
+    - _mock_analyze()
+    - _openai_analyze()
+  }
+}
+
+package "数据与外部" {
+  class FileStorage
+  class OpenAICompatibleAPI
+  class "MySQL 8.4" as MySQL <<database>>
+}
+
+ContractAPI --> ReviewPipeline : 触发后台任务
+ReviewPipeline --> ContractTypeDetector
+ReviewPipeline --> Parser
+ReviewPipeline --> ClauseParser
+ReviewPipeline --> RuleEngine
+ReviewPipeline --> LLMEngine
+ReviewPipeline --> Analyzer
+ReviewPipeline --> GlossaryService
+ReviewPipeline --> ReportBuilder
+LLMEngine --> OpenAICompatibleAPI : HTTPS / Chat Completions
+ReportBuilder --> FileStorage : 写入 DOCX
+ReviewPipeline --> MySQL : 持久化
+ContractAPI --> MySQL
+ReviewAPI --> MySQL
+@enduml

@@ -1,0 +1,99 @@
+@startuml
+!pragma layout smetana
+scale 2
+skinparam backgroundColor #F8F5EE
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 11
+skinparam defaultFontColor #1F2E27
+skinparam ArrowColor #527462
+skinparam class {
+  BackgroundColor #FBF8F1
+  BorderColor #B8AD96
+  HeaderBackgroundColor #234B3F
+  FontColor #1F2E27
+}
+hide circle
+hide methods
+skinparam linetype ortho
+
+entity "users" as users {
+  * id : BIGINT <<PK>>
+  --
+  * username : VARCHAR(64) <<UK>>
+  * password_hash : VARCHAR(255)
+  * display_name : VARCHAR(80)
+  * role : VARCHAR(20)
+  * created_at : DATETIME
+}
+
+entity "contracts" as contracts {
+  * id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  * title : VARCHAR(200)
+  * original_filename : VARCHAR(255)
+  * stored_path : VARCHAR(500)
+  * file_type : VARCHAR(10)
+  * file_size : BIGINT
+  * sha256 : VARCHAR(64)
+  * page_count : INT
+  * char_count : INT
+  * clause_count : INT
+  * extracted_text : TEXT
+  * parse_meta : JSON
+  * created_at : DATETIME
+}
+
+entity "reviews" as reviews {
+  * id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  * contract_id : BIGINT <<FK>>
+  * status : VARCHAR(20)
+  * stage : VARCHAR(64)
+  * progress : INT
+  * engine_mode : VARCHAR(80)
+  * risk_score : INT
+  * overall_risk_level : VARCHAR(10)
+  * risk_count / high_count / medium_count / low_count : INT
+  * summary : TEXT
+  * clauses : JSON
+  * analysis_meta : JSON
+  * started_at / finished_at : DATETIME
+}
+
+entity "risk_items" as risk_items {
+  * id : BIGINT <<PK>>
+  --
+  * review_id : BIGINT <<FK>>
+  * rule_id : VARCHAR(16)
+  * source : VARCHAR(32)
+  * category : VARCHAR(32)
+  * title : VARCHAR(160)
+  * severity : VARCHAR(10)
+  * evidence / explanation / suggestion : TEXT
+  * legal_basis : VARCHAR(255)
+  * confidence : FLOAT
+  * sort_order : INT
+  * fingerprint : VARCHAR(80)
+}
+
+entity "reports" as reports {
+  * id : BIGINT <<PK>>
+  --
+  * review_id : BIGINT <<FK>> <<UK>>
+  * file_name : VARCHAR(255)
+  * file_path : VARCHAR(500)
+  * file_size : BIGINT
+  * report_format : VARCHAR(10)
+  * snapshot : JSON
+  * generated_at : DATETIME
+}
+
+users ||--o{ contracts : 拥有
+users ||--o{ reviews : 发起
+contracts ||--o{ reviews : 对应
+reviews ||--o{ risk_items : 识别
+reviews ||--o| reports : 生成
+@enduml

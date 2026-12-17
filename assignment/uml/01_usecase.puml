@@ -1,0 +1,80 @@
+@startuml
+!pragma layout smetana
+scale 2
+skinparam backgroundColor #F8F5EE
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam defaultFontColor #1F2E27
+skinparam ArrowColor #527462
+skinparam actor {
+  BackgroundColor #E7EFE9
+  BorderColor #4D6F5F
+  FontColor #1F2E27
+}
+skinparam usecase {
+  BackgroundColor #F2F8F4
+  BorderColor #6F9585
+  FontColor #1F2E27
+  ArrowColor #527462
+}
+skinparam package {
+  BackgroundColor #FBF8F1
+  BorderColor #C7BCA8
+  FontColor #234B3F
+}
+skinparam note {
+  BackgroundColor #FFF9EC
+  BorderColor #D8C5A5
+  FontColor #6B5A42
+}
+left to right direction
+
+actor "普通用户" as User
+actor "规则维护者" as Maintainer
+actor "OpenAI 兼容\n大模型服务" as LLM
+
+rectangle "合同慧眼 Web 端" {
+  usecase "上传合同文件\nPDF / DOCX" as UCUpload
+  usecase "选择或自动识别\n合同类型" as UCType
+  usecase "解析正文并\n切分条款" as UCParse
+  usecase "发起智能审查" as UCReview
+  usecase "规则引擎初筛" as UCRule
+  usecase "大模型语义复核" as UCLLM
+  usecase "跨引擎冲突整合" as UCMerge
+  usecase "查看风险清单\n与原文依据" as UCRisk
+  usecase "查看术语\n通俗解释" as UCGlossary
+  usecase "下载 Word\n审查报告" as UCReport
+  usecase "查看历史审查\n并再次审查" as UCHistory
+  usecase "劳动合同专项规则" as UCLabor
+  usecase "维护风险规则\n与术语词库（JSON）" as UCRules
+}
+
+User --> UCUpload
+User --> UCType
+User --> UCRisk
+User --> UCGlossary
+User --> UCReport
+User --> UCHistory
+Maintainer --> UCRules
+LLM --> UCLLM
+
+UCUpload .> UCParse : <<include>>
+UCUpload .> UCReview : <<include>>
+UCReview .> UCRule : <<include>>
+UCReview .> UCLLM : <<include>>
+UCReview .> UCMerge : <<include>>
+UCReview .> UCLabor : <<extend>>\n仅劳动合同
+UCReport .> UCReview : <<include>>\n读取审查结果
+
+note right of UCReview
+  审查任务在后台异步执行，
+  规则、模型、合并结果、
+  术语解释和报告均写入 MySQL。
+end note
+note bottom of UCRules
+  当前通过 JSON 配置文件维护，
+  更新后重启服务生效；
+  可视化管理界面为后续规划。
+end note
+@enduml

@@ -1,0 +1,101 @@
+@startuml
+!pragma layout smetana
+scale 2
+skinparam backgroundColor #F8F5EE
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1F2E27
+skinparam ArrowColor #527462
+skinparam class {
+  BackgroundColor #FBF8F1
+  BorderColor #B8AD96
+  HeaderBackgroundColor #234B3F
+  FontColor #1F2E27
+}
+skinparam note {
+  BackgroundColor #FFF9EC
+  BorderColor #D8C5A5
+  FontColor #6B5A42
+}
+hide empty members
+hide circle
+
+class "用户 User" as User {
+  - id : BIGINT
+  - username : VARCHAR(64)
+  - display_name : VARCHAR(80)
+  - role : VARCHAR(20)
+  - created_at : DATETIME
+}
+
+class "合同 Contract" as Contract {
+  - id : BIGINT
+  - title : VARCHAR(200)
+  - original_filename : VARCHAR(255)
+  - file_type : VARCHAR(10)
+  - page_count / char_count / clause_count : INT
+  - extracted_text : TEXT
+  - parse_meta : JSON
+  - created_at : DATETIME
+}
+
+class "审查 Review" as Review {
+  - id : BIGINT
+  - status : VARCHAR(20)
+  - stage : VARCHAR(64)
+  - progress : INT
+  - risk_score : INT
+  - overall_risk_level : VARCHAR(10)
+  - high_count / medium_count / low_count : INT
+  - summary : TEXT
+  - clauses : JSON
+  - analysis_meta : JSON
+}
+
+class "风险项 RiskItem" as RiskItem {
+  - id : BIGINT
+  - rule_id : VARCHAR(16)
+  - source : VARCHAR(32)
+  - category : VARCHAR(32)
+  - title : VARCHAR(160)
+  - severity : VARCHAR(10)
+  - evidence : TEXT
+  - explanation / suggestion : TEXT
+  - legal_basis : VARCHAR(255)
+  - confidence : FLOAT
+  - sort_order : INT
+}
+
+class "报告 Report" as Report {
+  - id : BIGINT
+  - file_name : VARCHAR(255)
+  - file_path : VARCHAR(500)
+  - file_size : INT
+  - report_format : VARCHAR(10)
+  - snapshot : JSON
+  - generated_at : DATETIME
+}
+
+class "风险等级 RiskLevel" as RiskLevel <<enumeration>> {
+  高风险
+  中风险
+  低风险
+}
+
+User "1" -- "0..*" Contract : 拥有
+Contract "1" -- "0..*" Review : 发起审查
+Review "1" -- "0..*" RiskItem : 识别
+Review "1" -- "0..1" Report : 生成
+RiskItem ..> RiskLevel : 分级
+
+note right of Review
+  analysis_meta 保存合同类型、
+  规则/模型统计、冲突记录、
+  术语解释和免责声明等扩展信息。
+end note
+note bottom of Contract
+  parse_meta 保存解析元数据、
+  人工选择/自动识别结果与摘要。
+end note
+@enduml

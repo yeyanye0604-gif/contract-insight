@@ -1,0 +1,50 @@
+..................................................                       [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name                             Stmts   Miss  Cover
+----------------------------------------------------
+app\__init__.py                      1      0   100%
+app\api\__init__.py                  0      0   100%
+app\api\deps.py                     24      3    88%
+app\api\routes\__init__.py           0      0   100%
+app\api\routes\auth.py              43      3    93%
+app\api\routes\contracts.py        121     20    83%
+app\api\routes\dashboard.py         55      5    91%
+app\api\routes\reviews.py           92     31    66%
+app\api\serializers.py              28      2    93%
+app\core\__init__.py                 0      0   100%
+app\core\config.py                  78      6    92%
+app\core\security.py                38      6    84%
+app\db\__init__.py                   0      0   100%
+app\db\base.py                      12      0   100%
+app\db\init_db.py                   28      2    93%
+app\db\session.py                   41      2    95%
+app\main.py                        100     30    70%
+app\models\__init__.py               6      0   100%
+app\models\contract.py              24      0   100%
+app\models\report.py                17      0   100%
+app\models\review.py                34      0   100%
+app\models\risk.py                  24      0   100%
+app\models\user.py                  17      0   100%
+app\schemas\__init__.py              0      0   100%
+app\schemas\auth.py                 45      3    93%
+app\schemas\contract.py             37      0   100%
+app\schemas\dashboard.py            28      0   100%
+app\schemas\review.py               73      0   100%
+app\services\__init__.py             0      0   100%
+app\services\analyzer.py           166      0   100%
+app\services\clause_parser.py       95      4    96%
+app\services\contract_types.py      36      0   100%
+app\services\glossary.py            56      0   100%
+app\services\llm_engine.py         308      3    99%
+app\services\parser.py             131     11    92%
+app\services\pipeline.py           146     49    66%
+app\services\report_builder.py     520     25    95%
+app\services\rule_engine.py        171      0   100%
+app\services\storage.py             83      4    95%
+----------------------------------------------------
+TOTAL                             2678    209    92%
+Coverage HTML written to dir C:\Users\cyqNB\Documents\deepseek-harness\default-workspace\assignment\FinalRelease\测试证据\coverage-html
+Coverage XML written to file C:\Users\cyqNB\Documents\deepseek-harness\default-workspace\assignment\FinalRelease\测试证据\coverage.xml
+50 passed in 4.40s
