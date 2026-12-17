@@ -38,6 +38,8 @@ MONO_FONT = "Consolas"
 
 DOC_NAME = "合同慧眼"
 GROUP_NUMBER = "13"
+INSTRUCTOR = "刘志勇"
+DEFENSE_DATE = "2026年12月21日"
 GROUP_MEMBERS = "崔昱泉、崔志国、黎贤斌、远明哲"
 GROUP_MEMBER_IDS = {
     "崔昱泉": "2024012461",
@@ -370,6 +372,8 @@ def add_cover(
         ("小组序号", f"{GROUP_NUMBER}组"),
         ("项目组", GROUP_MEMBERS),
         ("成员学号", GROUP_MEMBER_ID_TEXT),
+        ("指导教师", INSTRUCTOR),
+        ("答辩日期", DEFENSE_DATE),
         ("文档版本", "V1.0"),
         ("编制时间", "2026年12月"),
         ("适用课程", "大作业实践"),
@@ -641,6 +645,8 @@ def doc_info_table(document: Document, doc_title: str, version: str, date: str, 
             ["小组序号", f"{GROUP_NUMBER}组"],
             ["项目组", GROUP_MEMBERS],
             ["成员学号", GROUP_MEMBER_ID_TEXT],
+            ["指导教师", INSTRUCTOR],
+            ["答辩日期", DEFENSE_DATE],
             ["版本 / 日期", f"{version} / {date}"],
             ["文档说明", description],
         ],
@@ -655,7 +661,7 @@ def signature_block(document: Document, names: Sequence[str], role_map: dict[str
         document,
         ["成员", "学号", "主要角色", "签名", "日期"],
         [
-            [name, GROUP_MEMBER_IDS.get(name, ""), role_map.get(name, ""), "", "2026年12月    日"]
+            [name, GROUP_MEMBER_IDS.get(name, ""), role_map.get(name, ""), "", DEFENSE_DATE]
             for name in names
         ],
         [1.9, 2.9, 6.7, 2.7, 2.4],

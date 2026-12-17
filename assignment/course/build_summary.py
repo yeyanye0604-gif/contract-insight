@@ -7,8 +7,10 @@ BASE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from docx_kit import (  # noqa: E402
+    DEFENSE_DATE,
     GROUP_MEMBER_IDS,
     GROUP_NUMBER,
+    INSTRUCTOR,
     add_cover,
     add_image,
     add_table,
@@ -317,7 +319,7 @@ h2(doc, "9.1 交付前需要项目组亲自确认的事项")
 bullets(
     doc,
     [
-        "按学院要求确认指导教师、实际答辩日期；打印项目总结报告并签字。",
+        "打印项目总结报告并签字。",
         "答辩前核对学院最新通知中的提交要求，并保持报告状态与最新提交一致。",
         "GitHub 仓库已创建并推送（https://github.com/yeyanye0604-gif/contract-insight）；后续改动按提交规范继续推送。",
         "本机已配置 DeepSeek，完成一次真实审查和 5 份合成样例初评；答辩前确认 API Key 与余额可用，并准备好 mock 离线演示作为备份。",
@@ -334,7 +336,7 @@ body(
 h1(doc, "10", "项目组签字确认")
 body(
     doc,
-    f"小组序号：{GROUP_NUMBER}组。以下成员确认参与项目并了解本报告所述成果、限制和后续计划。打印前请填写日期并手写签名。",
+    f"小组序号：{GROUP_NUMBER}组；指导教师：{INSTRUCTOR}；答辩日期：{DEFENSE_DATE}。以下成员确认参与项目并了解本报告所述成果、限制和后续计划。打印前请手写签名。",
 )
 signature_block(
     doc,

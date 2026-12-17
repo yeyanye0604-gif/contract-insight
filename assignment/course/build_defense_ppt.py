@@ -288,7 +288,7 @@ add_text(slide, "规则引擎 × 大模型   ·   证据可追溯   ·   报告�
 add_rect(slide, 0.82, 4.85, 5.6, 0.025, fill=GOLD).line.fill.background()
 add_text(slide, "第 13 组   ·   崔昱泉 · 崔志国 · 黎贤斌 · 远明哲", 0.82, 5.08, 9.0, 0.36, size=11.5, color=WHITE)
 add_text(slide, "成员学号  2024012461 · 2024013761 · 2024012701 · 2024012064", 0.82, 5.46, 9.0, 0.3, size=8.8, color=RGBColor(0xC8, 0xD5, 0xCD))
-add_text(slide, "信息科学与技术学院   /   2026年12月", 0.82, 5.85, 8.0, 0.32, size=10, color=RGBColor(0xC8, 0xD5, 0xCD))
+add_text(slide, "信息科学与技术学院   /   指导教师 刘志勇   /   答辩日期 2026年12月21日", 0.82, 5.85, 9.2, 0.32, size=10, color=RGBColor(0xC8, 0xD5, 0xCD))
 add_text(slide, "让每一份合同，先被看懂。", 0.82, 6.38, 8.0, 0.36, size=12, color=GOLD_LIGHT, italic=True)
 add_notes_titled(
     slide,
