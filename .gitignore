@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.deps/
+.pytest_cache/
+pytest-of-*/
+.ruff_cache/
+backend/tests/.runtime/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.pnpm-store/
+frontend/.vite/
+# 如需部署纯后端，可保留构建产物；常规开发可取消下一行注释
+# frontend/dist/
+
+# Local config & secrets
+.env
+.env.local
+.env.docker
+*.local
+
+# Runtime data (contracts, reports, SQLite DB)
+data/uploads/*
+data/reports/*
+data/*.db
+data/*.db-journal
+data/*.sqlite3
+!data/uploads/.gitkeep
+!data/reports/.gitkeep
+models/
+
+# Course submission: root FinalRelease is canonical; this working staging copy is local only
+assignment/FinalRelease/
+
+# Generated distribution archives (the source and docs are tracked directly)
+/*.zip
+
+# Local tooling / artifacts
+.tmp/
+.local/
+.pyshim/
+.acl-recovery/
+install-backend.log
+*.log
+.DS_Store
+Thumbs.db
