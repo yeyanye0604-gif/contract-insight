@@ -31,7 +31,8 @@ data/*.db-journal
 data/*.sqlite3
 !data/uploads/.gitkeep
 !data/reports/.gitkeep
-models/
+# Local LLM weight files only; backend/app/models/ contains tracked Python source.
+/models/
 
 # Course submission: root FinalRelease is canonical; this working staging copy is local only
 assignment/FinalRelease/
