@@ -12,8 +12,8 @@ permissions:
 
 jobs:
   backend:
-    name: Backend tests and lint
-    runs-on: ubuntu-latest
+    name: Backend tests and lint (Windows)
+    runs-on: windows-latest
     timeout-minutes: 15
     steps:
       - name: Check out repository
