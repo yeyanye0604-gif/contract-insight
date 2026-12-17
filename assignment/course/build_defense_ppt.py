@@ -286,13 +286,14 @@ add_text(slide, "C O N T R A C T   I N S I G H T", 0.83, 2.83, 7.0, 0.32, size=1
 add_text(slide, "面向个人与中小企业的智能合同风险审查系统", 0.83, 3.45, 9.4, 0.48, size=18, color=WHITE)
 add_text(slide, "规则引擎 × 大模型   ·   证据可追溯   ·   报告可下载", 0.83, 4.08, 8.6, 0.36, size=11.5, color=GOLD_LIGHT)
 add_rect(slide, 0.82, 4.85, 5.6, 0.025, fill=GOLD).line.fill.background()
-add_text(slide, "项目组  崔昱泉 · 崔志国 · 黎贤斌 · 远明哲", 0.82, 5.08, 9.0, 0.36, size=11.5, color=WHITE)
-add_text(slide, "信息科学与技术学院   /   2026年12月", 0.82, 5.58, 8.0, 0.32, size=10, color=RGBColor(0xC8, 0xD5, 0xCD))
+add_text(slide, "第 13 组   ·   崔昱泉 · 崔志国 · 黎贤斌 · 远明哲", 0.82, 5.08, 9.0, 0.36, size=11.5, color=WHITE)
+add_text(slide, "成员学号  2024012461 · 2024013761 · 2024012701 · 2024012064", 0.82, 5.46, 9.0, 0.3, size=8.8, color=RGBColor(0xC8, 0xD5, 0xCD))
+add_text(slide, "信息科学与技术学院   /   2026年12月", 0.82, 5.85, 8.0, 0.32, size=10, color=RGBColor(0xC8, 0xD5, 0xCD))
 add_text(slide, "让每一份合同，先被看懂。", 0.82, 6.38, 8.0, 0.36, size=12, color=GOLD_LIGHT, italic=True)
 add_notes_titled(
     slide,
     "封面（0:15）",
-    "各位老师好，我们是合同慧眼项目组。10 分钟里，我按“问题—产品—技术—验证—分工与反思—演示”展开。节奏控制在 7 分钟讲述、2 分 25 秒演示，预留 30 秒机动，不超时。",
+    "各位老师好，我们是合同慧眼项目组。10 分钟里，我按“问题—产品特色与创新点—架构与关键技术—验证—成员分工与经验教训—演示”展开。节奏控制在 7 分钟讲述、2 分 25 秒演示，预留 30 秒机动，不超时。",
 )
 
 # ============================================================
@@ -340,7 +341,7 @@ add_notes_titled(
 # Slide 3 · 产品概览
 # ============================================================
 slide = add_slide(CREAM)
-add_header(slide, "02  /  PRODUCT", "一个闭环，六个 Must Have", 3)
+add_header(slide, "02  /  PRODUCT & INNOVATION", "产品特色与创新点：一个闭环，六个 Must Have", 3)
 add_text(slide, "面向个人与中小企业的 Web 端合同智能审查助手", 0.66, 1.28, 7.0, 0.32, size=11, color=MUTED)
 for index, (title, desc) in enumerate(
     [
@@ -363,15 +364,15 @@ for index, label in enumerate(["上传解析", "风险识别", "术语解释", "
     add_pill(slide, label, 0.68 + index * 1.96, 6.13, 1.78, 0.36, fill=LIGHT_GREEN, color=GREEN, size=9.5)
 add_notes_titled(
     slide,
-    "产品是什么（0:55）",
-    "合同慧眼是一条完整闭环：上传解析、风险识别、术语解释、劳动合同专项、报告导出、冲突处理，六项 Must Have 全部完成。三个卖点是双引擎、证据可追溯和完整闭环。截图来自本机固定演示数据集（mock 生成，保证可复现）；当前本机另已接入 DeepSeek，现场上传会调用真实模型。",
+    "产品特色与创新点（0:55）",
+    "合同慧眼是一条完整闭环：上传解析、风险识别、术语解释、劳动合同专项、报告导出、冲突处理，六项 Must Have 全部完成。产品特色与创新点在于双引擎复核、证据可追溯、结论冲突透明和完整闭环；三个卖点是双引擎、证据可追溯和完整闭环。截图来自本机固定演示数据集（mock 生成，保证可复现）；当前本机另已接入 DeepSeek，现场上传会调用真实模型。",
 )
 
 # ============================================================
 # Slide 4 · 架构
 # ============================================================
 slide = add_slide(CREAM)
-add_header(slide, "03  /  ARCHITECTURE", "架构：一条可解释、可降级的审查流水线", 4)
+add_header(slide, "03  /  ARCHITECTURE & KEY TECH", "架构与关键技术：一条可解释、可降级的审查流水线", 4)
 add_card(slide, 0.66, 1.44, 12.02, 5.24, fill=WHITE, line=LINE)
 architecture_rows = [
     (
@@ -443,7 +444,7 @@ add_notes_titled(
 # Slide 5 · 规则与模型
 # ============================================================
 slide = add_slide(CREAM)
-add_header(slide, "04  /  KEY TECH", "规则 × 大模型：有分歧，但只有一个结论", 5)
+add_header(slide, "04  /  KEY TECH & INNOVATION", "规则 × 大模型：有分歧，但只有一个结论", 5)
 add_bullets(
     slide,
     [
@@ -469,15 +470,15 @@ add_text(slide, "模型负责发现长尾，规则负责稳定边界。", 6.62, 
 add_text(slide, "用户看到的是一个结论，同时知道另一侧的意见。", 6.62, 5.64, 5.5, 0.26, size=9.2, color=GOLD_LIGHT)
 add_notes_titled(
     slide,
-    "规则与大模型（0:55）",
-    "为什么要双引擎？25 条规则稳定、可复现、能定位证据，其中 5 条是劳动专项；大模型补语义和长尾风险，输出必须经过 JSON 和证据校验。等级不同怎么办？规则优先、模型提级时从严，只输出一个最终等级。示例 R002 就是规则高风险、模型中风险，最终保留高风险；说明同时进入页面和报告。",
+    "关键技术与创新点：规则与大模型（0:55）",
+    "关键技术创新点之一是双引擎审查：25 条规则稳定、可复现、能定位证据，其中 5 条是劳动专项；大模型补语义和长尾风险，输出必须经过 JSON 和证据校验。等级不同怎么办？规则优先、模型提级时从严，只输出一个最终等级。示例 R002 就是规则高风险、模型中风险，最终保留高风险；说明同时进入页面和报告。",
 )
 
 # ============================================================
 # Slide 6 · 能看懂
 # ============================================================
 slide = add_slide(CREAM)
-add_header(slide, "05  /  FEATURES", "把风险讲懂：术语解释与劳动合同专项", 6)
+add_header(slide, "05  /  FEATURES & INNOVATION", "特色与创新点：把风险讲懂", 6)
 add_card(slide, 0.66, 1.45, 5.86, 4.62, fill=WHITE, line=LINE)
 add_text(slide, "US-03  术语解释", 0.92, 1.64, 4.0, 0.32, size=14, color=GREEN, bold=True)
 add_pill(slide, "30 条词库", 4.7, 1.66, 1.2, 0.32, fill=LIGHT_GREEN, color=GREEN, size=8.5)
@@ -494,8 +495,8 @@ add_text(slide, "示例 7 项风险，其中 4 项为劳动用工风险。", 6.9
 add_text(slide, "自动识别 + 人工可改；规则过滤与提示词同步。", 6.99, 5.6, 5.3, 0.28, size=10, color=GOLD, bold=True)
 add_notes_titled(
     slide,
-    "术语与劳动合同（0:55）",
-    "这两项直接来自 Must Have。术语词库有 30 条，系统结合当前合同的原文语境输出通俗解释和适用提示，示例识别 11 条。劳动合同支持自动识别或手动选择，新增试用期、社保工资和劳动者违约金三条专项规则；示例 7 项风险里有 4 项劳动用工类，页面还有独立的劳动专项页签。",
+    "特色与创新点：术语与劳动合同（0:55）",
+    "这两项直接来自 Must Have，也是把风险讲懂的两个特色创新点。术语词库有 30 条，系统结合当前合同的原文语境输出通俗解释和适用提示，示例识别 11 条。劳动合同支持自动识别或手动选择，新增试用期、社保工资和劳动者违约金三条专项规则；示例 7 项风险里有 4 项劳动用工类，页面还有独立的劳动专项页签。",
 )
 
 # ============================================================
@@ -570,19 +571,21 @@ add_notes_titled(
 # Slide 9 · 团队与反思
 # ============================================================
 slide = add_slide(CREAM)
-add_header(slide, "08  /  TEAM & REFLECTION", "团队、三个迭代与反思", 9)
+add_header(slide, "08  /  TEAM & LESSONS", "成员分工、经验教训与贡献", 9)
+add_pill(slide, "成员贡献：每人 25%", 9.55, 0.76, 2.85, 0.34, fill=LIGHT_GREEN, color=GREEN, size=9)
 team = [
-    ("崔昱泉", "项目负责人 / 核心审查", "US-01—US-06"),
-    ("崔志国", "前端体验与性能", "US-07—US-09"),
-    ("黎贤斌", "历史记录与分享", "US-10—US-11"),
-    ("远明哲", "平台支撑与模型治理", "US-12—US-14"),
+    ("崔昱泉", "2024012461", "项目负责人 / 核心审查", "US-01—US-06"),
+    ("崔志国", "2024013761", "前端体验与性能", "US-07—US-09"),
+    ("黎贤斌", "2024012701", "历史记录与分享", "US-10—US-11"),
+    ("远明哲", "2024012064", "平台支撑与模型治理", "US-12—US-14"),
 ]
-for index, (name, role, stories) in enumerate(team):
+for index, (name, student_id, role, stories) in enumerate(team):
     x = 0.68 + index * 3.0
-    add_card(slide, x, 1.45, 2.82, 1.38, fill=PAPER, line=LINE)
-    add_text(slide, name, x + 0.2, 1.58, 2.25, 0.32, size=14.5, color=GREEN, bold=True)
-    add_text(slide, role, x + 0.2, 1.96, 2.4, 0.25, size=8.2, color=GOLD, bold=True)
-    add_text(slide, stories, x + 0.2, 2.3, 2.35, 0.28, size=8.5, color=MUTED)
+    add_card(slide, x, 1.45, 2.82, 1.45, fill=PAPER, line=LINE)
+    add_text(slide, name, x + 0.2, 1.56, 2.25, 0.32, size=14.5, color=GREEN, bold=True)
+    add_text(slide, role, x + 0.2, 1.92, 2.4, 0.25, size=8.2, color=GOLD, bold=True)
+    add_text(slide, stories, x + 0.2, 2.24, 2.35, 0.26, size=8.5, color=MUTED)
+    add_text(slide, f"学号 {student_id} · 贡献 25%", x + 0.2, 2.53, 2.5, 0.22, size=7.2, color=MUTED)
 add_rect(slide, 0.75, 3.44, 11.75, 0.025, fill=GOLD).line.fill.background()
 iterations = [
     ("第 1–4 周", "界面原型", 1.0),
@@ -596,7 +599,7 @@ for index, (weeks, title, x) in enumerate(iterations):
     add_text(slide, weeks, cx - 0.28, 2.9, 1.25, 0.26, size=8.5, color=GOLD, bold=True)
     add_text(slide, title, cx - 0.34, 3.7, 1.5, 0.28, size=10.5, color=INK, bold=True)
 add_card(slide, 0.66, 4.22, 5.82, 1.52, fill=PAPER, line=LINE)
-add_text(slide, "反思", 0.92, 4.4, 1.0, 0.28, size=10, color=GOLD, bold=True)
+add_text(slide, "经验教训", 0.92, 4.4, 1.3, 0.28, size=10, color=GOLD, bold=True)
 add_bullets(
     slide,
     [
@@ -618,8 +621,8 @@ add_text(slide, "GitHub 已推送  ·  模型扩大评测  ·  Docker 实跑", 6
 add_text(slide, "前端自动化  ·  手机端全流程  ·  历史对比 / 分享", 6.98, 5.2, 5.2, 0.3, size=9.0, color=RGBColor(0xD4, 0xE1, 0xD9))
 add_notes_titled(
     slide,
-    "团队、迭代与反思（0:40）",
-    "四个人按用户故事分工：我负责核心审查和整合，崔志国负责前端体验和性能，黎贤斌负责历史与分享，远明哲负责规则和模型治理。过程按界面原型、技术原型、构造迭代、验收推进。我们的反思是先定义验收、证据优先、如实记录缺口；测试覆盖率达到 92%，Git 仓库已推送并配置 CI，真实 DeepSeek 已完成接入、一次端到端验证和 5 例初步评估。下一步是扩大模型质量评测、Docker 实跑、前端自动化、手机端全流程和历史对比 / 分享。",
+    "成员分工、经验教训与贡献（0:40）",
+    "四个人按用户故事分工：我负责核心审查和整合，崔志国负责前端体验和性能，黎贤斌负责历史与分享，远明哲负责规则和模型治理。成员贡献占比均为 25%，合计 100%。过程按界面原型、技术原型、构造迭代、验收推进。我们的经验教训是先定义验收、证据优先、如实记录缺口；测试覆盖率达到 92%，Git 仓库已推送并配置 CI，真实 DeepSeek 已完成接入、一次端到端验证和 5 例初步评估。下一步是扩大模型质量评测、Docker 实跑、前端自动化、手机端全流程和历史对比 / 分享。",
 )
 
 # ============================================================

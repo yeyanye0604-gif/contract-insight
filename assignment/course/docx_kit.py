@@ -37,7 +37,17 @@ HEAD_FONT_ASCII = "Calibri"
 MONO_FONT = "Consolas"
 
 DOC_NAME = "合同慧眼"
+GROUP_NUMBER = "13"
 GROUP_MEMBERS = "崔昱泉、崔志国、黎贤斌、远明哲"
+GROUP_MEMBER_IDS = {
+    "崔昱泉": "2024012461",
+    "崔志国": "2024013761",
+    "黎贤斌": "2024012701",
+    "远明哲": "2024012064",
+}
+GROUP_MEMBER_ID_TEXT = "；".join(
+    f"{name} {GROUP_MEMBER_IDS[name]}" for name in ("崔昱泉", "崔志国", "黎贤斌", "远明哲")
+)
 
 
 def _set_rfonts(rpr, ascii_font: str, east_font: str) -> None:
@@ -357,7 +367,9 @@ def add_cover(
     set_table_borders(meta, color="BFBFBF", size=4)
     for label, value in [
         ("项目名称", "合同慧眼 · 智能合同风险审查系统"),
+        ("小组序号", f"{GROUP_NUMBER}组"),
         ("项目组", GROUP_MEMBERS),
+        ("成员学号", GROUP_MEMBER_ID_TEXT),
         ("文档版本", "V1.0"),
         ("编制时间", "2026年12月"),
         ("适用课程", "大作业实践"),
@@ -626,7 +638,9 @@ def doc_info_table(document: Document, doc_title: str, version: str, date: str, 
         [
             ["文档名称", doc_title],
             ["项目名称", "合同慧眼 · 智能合同风险审查系统"],
+            ["小组序号", f"{GROUP_NUMBER}组"],
             ["项目组", GROUP_MEMBERS],
+            ["成员学号", GROUP_MEMBER_ID_TEXT],
             ["版本 / 日期", f"{version} / {date}"],
             ["文档说明", description],
         ],
@@ -639,9 +653,12 @@ def doc_info_table(document: Document, doc_title: str, version: str, date: str, 
 def signature_block(document: Document, names: Sequence[str], role_map: dict[str, str]) -> None:
     add_table(
         document,
-        ["成员", "主要角色", "签名", "日期"],
-        [[name, role_map.get(name, ""), "", "2026年12月    日"] for name in names],
-        [2.6, 7.4, 3.4, 3.2],
-        font_size=9.5,
+        ["成员", "学号", "主要角色", "签名", "日期"],
+        [
+            [name, GROUP_MEMBER_IDS.get(name, ""), role_map.get(name, ""), "", "2026年12月    日"]
+            for name in names
+        ],
+        [1.9, 2.9, 6.7, 2.7, 2.4],
+        font_size=9.2,
         bold_first_col=True,
     )
