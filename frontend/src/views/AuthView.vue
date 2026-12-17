@@ -203,7 +203,7 @@
 
       <footer class="auth-copyright">
         <span>© 2026 合同慧眼</span>
-        <span>合同数据加密存储 · 仅本人可见</span>
+        <span>账户隔离访问 · 合同仅本人可见</span>
       </footer>
     </section>
   </div>
